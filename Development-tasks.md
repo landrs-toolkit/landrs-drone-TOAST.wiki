@@ -3,11 +3,20 @@
 1. Update/debug Vue.js frontend to work with full list of SHACL enabled landrs: classes.
    * Currently using SPARQL queries like CONSTRUCT and DESCRIBE, convert to JSON?
    * debug to work with ld.landrs.org and drone.
+   * CRS/PM 2 weeks.
 1. Implement full data acquisition landrs: stack to log via MAVLink
+   * CRS/PM 1 week.
 1. Build complete test setup for drone emulation through Mission Planner/ArduPilot SITL
+   * CRS 2 days.
 1. Implement hydra API on drone
+   * CRS 4 weeks.
 1. Debug/extend drone/ld.landrs.org communications to acquire configured instances and dump data.
+   * CRS 2 weeks.
 1. Skolemize SHACL classes for easier (non recursive) deployment to self configuring interfaces.
-1. Extend ontology to full requirements
+   * CRS/PM/CV ? not significant time.
+1. Extend ontology to full requirements.
+   * PM/CV/CRS ongoing.
 1. Connect TOAST to physical drone for evaluation
+   * CRS ? background task.
 1. Build out user stories
+   * CRS/PM/CV 4 weeks.
