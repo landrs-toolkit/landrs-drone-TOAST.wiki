@@ -20,3 +20,7 @@
    * CRS ? background task.
 1. Build out user stories
    * CRS/PM/CV 4 weeks.
+
+### Overview
+* Probably 4 months work to have an 80-90% implementation. 
+* Completion with ontologies probably asymptotic 
