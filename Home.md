@@ -5,9 +5,9 @@ TOAST is a reference design for a drone onboard service to annotate, archive, an
 LANDRS Ontology manager at https://schema.landrs.org.
 
 Implementation for "Tech. stack" box (see diagram below) that works with the drone,
-* Tech. stack with Trifid (one 'f'!) https://github.com/landrs-toolkit/landrs-stack-ld
-* Fuseki https://github.com/landrs-toolkit/landrs-fuseki
-* Vue.js frontent to configure ld.landrs.org or the drone https://github.com/landrs-toolkit/landrs-demo-portal
+* Tech. stack with Trifid (one 'f'!), https://github.com/landrs-toolkit/landrs-stack-ld
+* Fuseki SPARQL server, https://github.com/landrs-toolkit/landrs-fuseki
+* Vue.js frontent to configure ld.landrs.org or the drone, https://github.com/landrs-toolkit/landrs-demo-portal
 
 
 ![DroneDataBuddy Initial Design](https://github.com/landrs-toolkit/DroneDataBuddy/blob/master/Design1.png)
