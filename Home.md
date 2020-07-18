@@ -10,5 +10,5 @@ Implementation for "Tech. stack" box (see diagram below) that works with the dro
 * Fuseki SPARQL server, https://github.com/landrs-toolkit/landrs-fuseki
 * Vue.js frontent to configure ld.landrs.org or the drone, https://github.com/landrs-toolkit/landrs-demo-portal
 
-
+### Diagram of LANDRS ecosystem
 ![DroneDataBuddy Initial Design](https://github.com/landrs-toolkit/DroneDataBuddy/blob/master/Design1.png)
