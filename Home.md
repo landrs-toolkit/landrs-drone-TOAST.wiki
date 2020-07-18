@@ -2,6 +2,7 @@ Welcome to the landrs-drone-TOAST wiki!
 
 TOAST is a reference design for a drone onboard service to annotate, archive, and publish data as linked data onboard a companion computer. Specification and discussion at https://github.com/landrs-toolkit/DroneDataBuddy.
 
+### Other LANDRS components
 LANDRS Ontology manager at https://schema.landrs.org.
 
 Implementation for "Tech. stack" box (see diagram below) that works with the drone,
