@@ -1,5 +1,7 @@
 ### Unordered tasks
 
+The following assumes time for ongoing development/test and update of the ontology in support of each task is included in the task.
+
 1. Update/debug Vue.js frontend to work with full list of SHACL enabled landrs: classes.
    * Currently using SPARQL queries like CONSTRUCT and DESCRIBE, convert to JSON?
    * debug to work with ld.landrs.org and drone.
