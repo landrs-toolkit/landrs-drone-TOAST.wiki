@@ -21,6 +21,10 @@
 1. Build out user stories
    * CRS/PM/CV 4 weeks.
 
+### Future tasks
+1. Deploy hydra to ld.landrs.org
+1. Use web-compliant Vue.js frontend on ld.landrs.org
+
 ### Overview
 * Probably 4 months work to have an 80-90% implementation. 
 * Completion with ontologies probably asymptotic 
