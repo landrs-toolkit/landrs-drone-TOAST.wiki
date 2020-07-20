@@ -54,3 +54,21 @@
         sh:datatype xsd:anyURI
 ```
 The values of sh:datatype are typically datatypes, such as xsd:string.
+
+### Operating range
+```
+ssn-system:OperatingRangeShape a sh:NodeShape ;
+    sh:property [ sh:NodeKind sh:IRI ;
+            sh:class ssn-system:Condition ;
+            sh:minCount 1 ;
+            sh:path ssn-system:inCondition ],
+        [ sh:NodeKind sh:IRI ;
+            sh:class schema:PropertyValue ;
+            sh:minCount 1 ;
+            sh:path ssn-system:inCondition ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ssn-system:OperatingRange .
+```
