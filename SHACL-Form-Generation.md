@@ -52,6 +52,12 @@
         sh:datatype xsd:string
         sh:datatype rdf:langString
         sh:datatype xsd:anyURI
+        schema:minValue type?
+        schema:maxValue type?
+
+    Modifiers, number,
+        sh:maxCount 1 ;
+        sh:minCount 1 ;
 ```
 The values of sh:datatype are typically datatypes, such as xsd:string.
 
