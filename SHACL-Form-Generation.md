@@ -25,7 +25,7 @@
             sh:minCount 1 ;
             sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path schema:name ],
-        [ #schema:identifier "XXXX" ;
+        [ #schema:identifier "ICM-20689" ;
             sh:maxCount 1 ;
             sh:minCount 1 ;
             sh:or ( [ sh:datatype xsd:string ] [ sh:datatype xsd:anyURI ] ) ;
@@ -37,7 +37,7 @@
     <id/MmUwNzU4ZDctOTcxZS00N2JhLWIwNGEtNWU4NzAyMzY1YWUwCg==> a landrs:Sensor ;
         rdfs:label "iSentek Three-axis Magnetometer"@en ;
          schema:description "iSentek’s three-axis magnetometers use anisotropic magneto resistance (AMR)technology. They offer high spatial resolution, high precision and low power consumption performance. " ;
-         schema:identifier "XXXX" ;
+         schema:identifier "ICM-20689" ;
          schema:name "iSentek Three-axis Magnetometer"@en ;
         schema:sameAs <http://www.isentek.com/en/the_product.php?pid=4> ;
         rdfs:comment "iSentek’s three-axis magnetometers use anisotropic magneto resistance (AMR)technology. They offer high spatial resolution, high precision and low power consumption performance. " ;
