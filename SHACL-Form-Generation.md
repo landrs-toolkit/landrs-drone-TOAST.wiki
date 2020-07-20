@@ -55,7 +55,7 @@
 ```
 The values of sh:datatype are typically datatypes, such as xsd:string.
 
-### Operating range
+#### Operating range
 ```
 ssn-system:OperatingRangeShape a sh:NodeShape ;
     sh:property [ sh:NodeKind sh:IRI ;
@@ -71,4 +71,24 @@ ssn-system:OperatingRangeShape a sh:NodeShape ;
             sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
             sh:path rdfs:comment ] ;
     sh:targetClass ssn-system:OperatingRange .
+```
+#### Instance
+```
+ssn-system:hasOperatingRange <sensor/35-207306-844818-0/MS5611#AltimiterOperatingRange> .
+
+<sensor/35-207306-844818-0/MS5611#AltimiterOperatingRange> a ssn-system:OperatingRange ;
+rdfs:comment "The conditions in which the MS5611 Altimiter sensor is expected to operate."@en ;
+ssn-system:inCondition <NormalOperatingCondition> , <NormalPressureCondition> .
+
+<NormalOperatingCondition> a ssn-system:Condition , schema:PropertyValue ;
+  rdfs:comment "A temperature range of -40 to 85 Celsius."@en ;
+  schema:minValue -40.0 ;
+  schema:maxValue 85.0 ;
+  schema:unitCode qudt-unit-1-1:DegreeCelsius .
+
+<NormalPressureCondition> a ssn-system:Condition , schema:PropertyValue ;
+  rdfs:comment "A pressure range of 10 to 1200 mbar."@en ;
+  schema:minValue 10 ;
+  schema:maxValue 1200 ;
+  schema:unitCode qudt-unit-1-1:MilliBAR .
 ```
