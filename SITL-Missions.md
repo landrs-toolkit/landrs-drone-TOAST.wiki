@@ -1,7 +1,11 @@
 #### Info
-Currently using docker4sitl container as works with console and map via MavProxy
+Currently using docker4sitl container as works with console and map via MavProxy.
 
 Requires ```output add tcpin:0.0.0.0:5761``` to connect to TOAST.
+
+For Mac we need scout, install with ```brew install socat```.
+
+Run with ```./startSITLSimulator_MACOSX.sh copter --console --map```.
 
 #### Tutorials
 1. Docker SITL setup and use https://javiermunhoz.com/blog/2018/06/08/open-source-uav-sitl-in-docker-mission-planner-and-mav-tools.html. Includes plane flying.
