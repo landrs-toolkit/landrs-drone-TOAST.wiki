@@ -24,7 +24,7 @@ Senior Experimental Scientist
 CSIRO Land & Water  
 <nicholas.car@csiro.au>
 
-### Sensor Shape
+### LANDRS Sensor Shape
 #### SHACL
 ```
     landrs:sensorShape a sh:NodeShape ;
