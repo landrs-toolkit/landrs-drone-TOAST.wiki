@@ -1,3 +1,29 @@
+### Objective
+To allow the generation of class instances for DroneDataBuddy with auto generated input forms based on SHACL [W3C](https://www.w3.org/)[Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/). 
+
+### shacl-form, target code-base
+Shacl-form contains Python code that generates HTML + JS
+webforms from given "shapes". The intention is to allow for the auto-generation of web UIs,
+given only a logical expression of the required data that the UI is to
+facilitate the input of. Additionally, this can convert submitted form
+data back into RDF format.
+
+#### Contacts
+This work is being conducted by a
+[Griffith University](https://griffith.edu.au) Industrial Placement
+student at the [CSIRO](https://www.csiro.au).
+
+**Laura Guillory**  
+*Lead Developer*  
+Griffith University Industrial Placement Student at CSIRO Land & Water  
+<laura.guillory@griffithuni.edu.au>
+
+**Nicholas Car**  
+*Product Owner*  
+Senior Experimental Scientist  
+CSIRO Land & Water  
+<nicholas.car@csiro.au>
+
 ### Sensor Shape
 #### SHACL
 ```
