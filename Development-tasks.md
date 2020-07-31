@@ -1,3 +1,17 @@
+### Project Vision
+1. Basic Knowledge Graph to support User Stories
+   * Current focus with Priscila generating the KG
+1. Hydra API
+   * We bypassed this by using a server side solution for the KG development and configuration as a precursor to User Stories
+   * Ld.landrs.org uses SPARQL but has some issues
+1. ld.landrs.org
+   * One the drone is functional (especially Hydra) we need to re-visit/refactor ld.landrs.org
+   * Data transfer to-from drone
+1. Sensor/hardware information
+   * Given a sensor do we get the data from a MavLink stream? Connect to Pi-hat?
+1. URI/Relative URI/URN/DIDs
+   * Currently the drone takes its url and uses this as the @base, assumes it has a permanent address. Need to account for bringing it up in different environments
+
 ### Unordered tasks
 
 The following assumes time for ongoing development/test and update of the ontology in support of each task is included in the task.
