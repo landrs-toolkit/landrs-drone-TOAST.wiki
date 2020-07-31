@@ -5,7 +5,7 @@
    * We bypassed this by using a server side solution for the KG development and configuration as a precursor to User Stories
    * Ld.landrs.org uses SPARQL but has some issues
 1. ld.landrs.org
-   * One the drone is functional (especially Hydra) we need to re-visit/refactor ld.landrs.org
+   * Once the drone is functional (especially Hydra) we need to re-visit/refactor ld.landrs.org
    * Data transfer to-from drone
 1. Sensor/hardware information
    * Given a sensor do we get the data from a MavLink stream? Connect to Pi-hat?
