@@ -1,6 +1,8 @@
-### Project Vision
+### Project Challenges 
 1. Basic Knowledge Graph to support User Stories
    * Current focus with Priscila generating the KG
+   * SHACL files for data acquisition sub graph complete 07/31/20
+   * CRS to build out flying mission in simulator to acquire data
 1. Hydra API
    * We bypassed this by using a server side solution for the KG development and configuration as a precursor to User Stories
    * Ld.landrs.org uses SPARQL but has some issues
