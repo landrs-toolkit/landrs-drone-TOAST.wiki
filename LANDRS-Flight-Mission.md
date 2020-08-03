@@ -4,7 +4,7 @@
 1. We need an input form for the flight definition data, should auto-populate
 
 #### Approach
- * We will start with a configured UAV with a ```landrs:flightControlSystem``` and ```landrs:flightControllerBoard``` connected to a number of ```landrs:sensor``` instances. 
+ * We will start with a configured ```landrs:UAV``` with a ```landrs:flightControlSystem``` and ```landrs:flightControllerBoard``` connected to a number of ```landrs:sensor``` instances. 
 
  * We will assume a suitable ```sosa:FeatureOfInterest``` exists and points to an ```sosa:ObservableProperty``` which, in turn, points to the sensors that can measure it.
 
