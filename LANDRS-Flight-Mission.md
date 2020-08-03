@@ -28,7 +28,7 @@ Proposed workflow,
 1. Create ```landrs:ObservationDataset``` (second phase)
 1. Download data, query etc.
 
-Revides,
+Revised,
 1. Input the following
     * mission name
     * mission description
