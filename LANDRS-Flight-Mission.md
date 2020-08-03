@@ -34,8 +34,8 @@ Revised,
     * mission description
     * select wp file
     * select ```sosa:ObservableProperty```
-1. From this data
     * select pilot ```prov:role```? ```prov:agent```?
+1. From this data
     * create ```locn:geometry``` -> ```landrs:Place```
     * create ```sosa:Procedure```
     * create ```sosa:FeatureOfInterest```
