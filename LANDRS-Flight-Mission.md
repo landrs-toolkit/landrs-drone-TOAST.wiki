@@ -28,6 +28,29 @@ Proposed workflow,
 1. Create ```landrs:ObservationDataset``` (second phase)
 1. Download data, query etc.
 
+Revides,
+1. Input the following
+    * mission name
+    * mission description
+    * select wp file
+    * select ```sosa:ObservableProperty```
+1. From this data
+    * select pilot ```prov:role```? ```prov:agent```?
+    * create ```locn:geometry``` -> ```landrs:Place```
+    * create ```sosa:Procedure```
+    * create ```sosa:FeatureOfInterest```
+    * create partial ```landrs:Flight```
+    * create partial ```sosa:ObservationCollection```
+1. To instigate flight
+    * Update Mavlink with ```sosa:ObservationCollection``` and ```Sosa:sensor``` connected to ```sosa:ObservableProperty```
+    * start logging (add option to log when drone goes to AUTO?)
+1. At start of flight
+    * create ```landrs:TimeEntity``` with start time and attach to ```landrs:Flight```
+1. During flight
+    * add new ```sosa:Observation``` at specified intervals, add these to ```sosa:ObservationCollection```
+1. At end of flight
+    * update ```landrs:TimeEntity``` with end time
+
 To generate the form it makes sense to use our existing SHACL shape methods. It looks like SHACL has been extended to having the objective to being a number of things, like functions. For simplicity I propose we start with a class.
 
 The class needs to capture data for ```sosa:procedure```, ```sosa:featureOfInterest```, ```landrs:ObservationCollection```, ```landrs:Place```, ```landrs:TimeEntity``` and ```lands:Flight```. As a starting point I will create a new class that inherits these six and create a SHACL shape file that picks the data I have pre-flight. Use sh:groups to group the data for the parent classes, supported by shacl-files.
