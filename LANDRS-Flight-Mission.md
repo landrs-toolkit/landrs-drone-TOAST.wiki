@@ -27,7 +27,7 @@ Proposed workflow,
 
 To generate the form it makes sense to use our existing SHACL shape methods. It looks like SHACL has been extended to having the objective to being a number of things, like functions. For simplicity I propose we start with a class.
 
-The class needs to capture data for ```sosa:procedure```, ```sosa:featureOfInterest``` and ```landrs:ObservationCollection```. As a starting point I will create a new class that inherits these three and create a SHACL shape file that picks the data I have pre-flight.
+The class needs to capture data for ```sosa:procedure```, ```sosa:featureOfInterest``` and ```landrs:ObservationCollection```. As a starting point I will create a new class that inherits these three and create a SHACL shape file that picks the data I have pre-flight. Use sh:groups to group the data for the parent classes, supported by shacl-files.
 
 The process is then,
 1. Pick GCS mission as the flight basis
