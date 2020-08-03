@@ -6,7 +6,7 @@
 #### Approach
 We will start with a configured UAV with a ```landrs:flightControlSystem``` and ```landrs:flightControllerBoard``` connected to a number of ```landrs:sensor``` instances. 
 
-We also need to link ```sosa:ObservableProperty``` instances to the sensors somehow. The ObservableProperty needs to be directly related to the featureOfInterest.
+We assume a suitable ```sosa:FeatureOfInterest``` exists and points to an ```sosa:ObservableProperty``` which, in turn, points to the sensors that can measure it.
 
 We need to define the pilot information (Orcid? Chris is 0000-0001-8214-7177) via ```prov:Role```, ```pro:Agent``` and ```pro:Association```.
 
@@ -24,7 +24,6 @@ Proposed workflow,
 1. From this data
     * create ```locn:geometry``` -> ```landrs:Place```
     * create ```sosa:Procedure```
-    * create ```sosa:FeatureOfInterest```
     * create partial ```landrs:Flight```
     * create partial ```sosa:ObservationCollection```
 1. To instigate flight
