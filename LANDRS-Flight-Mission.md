@@ -20,7 +20,7 @@ Proposed workflow,
 1. Generate sosa:Procedure based on the current drone, points to flight controller as actuator/output, wp file as input
 1. Select observable property/properties, linked to sensors? Create ObservableProperty
 1. Create Feature of interest and ObservableProperty. CO2?
-1. Create ObservationCollection (Flight?), includes ssn:startTime, ssn:endTime
+1. Create ObservationCollection and Flight (includes landrs:TimeEntity)
 1. Go fly drone, interface presents instructions, create observations
     1. Start time to landrs:Flight via landrs:TimeEntity
     1. Create sosa:opservations, update sosa:ObservationCollection
@@ -37,7 +37,7 @@ The process is then,
 1. Capture user input using the combined class for a subset of the data
 1. Sift the data into the appropriate class instances, also with data from the GCS mission
 1. Run mission acquiring data and adding to ObservationCollection
-1. Finalize flight and create ```landrs:ObservationDataset``` (we would need to have implemented a Data service)
+1. Finalize flight and create ```landrs:ObservationDataset``` (assuming we have implemented a Data service)
 
 #### Knowledge Graph
 [[images/New_Flight.png]]
