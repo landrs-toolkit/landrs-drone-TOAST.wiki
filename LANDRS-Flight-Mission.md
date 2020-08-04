@@ -55,7 +55,8 @@ Key,
 1. Grey nodes, inheritance only
 
 #### Questions
-For the ```prov:Association``` for the pilot, shouldn't it link to our ```sosa:Procedure``` since it inherits ```prov:plan```? I changed it above anyway.
+1. For the ```prov:Association``` for the pilot, shouldn't it link to our ```sosa:Procedure``` since it inherits ```prov:plan```? I changed it above anyway.
+2. Permanent storage for currently selected Flight? In ini file?
 
 #### Old Workflow
 1. Select wp file from missions, defines the geometry (bounding polygon) for ```landrs:Place``` and input for ```sosa:Procedure```
