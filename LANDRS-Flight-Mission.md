@@ -55,6 +55,7 @@ Key,
 1. Orange nodes, need to be created after the flight, but stage II
 1. Blue nodes ignored at this time
 1. Grey nodes, inheritance only
+1. Green node, the GCS file, not really a node. 
 
 #### Questions
 1. For the ```prov:Association``` for the pilot, shouldn't it link to our ```sosa:Procedure``` since it inherits ```prov:plan```? I changed it above anyway.
