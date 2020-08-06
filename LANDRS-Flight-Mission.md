@@ -36,7 +36,7 @@ Proposed workflow,
 1. During flight
     * add new ```sosa:Observation``` at specified intervals, add these to ```sosa:ObservationCollection```
 1. At end of flight
-    * update ```prov:endedAtTime``` with end time
+    * add ```prov:endedAtTime``` with end time and attach to ```sosa:ObservationCollection```
     * create ```landrs:ObservationDataset``` (second phase)
 
 The process is then,
@@ -53,7 +53,6 @@ Key,
 1. Yellow nodes get created during the flight
 1. Red nodes need to be created before the flight with partial data
 1. Orange nodes, need to be created after the flight, but stage II
-1. Blue nodes ignored at this time
 1. Grey nodes, inheritance only
 1. Green node, the GCS file, not really a node. 
 
