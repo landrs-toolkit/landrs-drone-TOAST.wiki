@@ -25,4 +25,6 @@ wp load ../Tools/autotest/ArduCopter_Tests/CopterMission/copter_mission.txt
 mode auto
 ```
 
+#### Communications
+Run ```output add tcpin:0.0.0.0:5761``` at the Ardupilot command line.
 
