@@ -1,7 +1,8 @@
 ### Develop methods for flying a drone mission and acquiring data using the LANDS Ontology.
 #### Challenges
 1. We need to create Class Instances but they need to be partially defined before the flight, data being added during and at the end of the flight. SHACL validation will be problematic here.
-1. We need an input form for the flight definition data, should auto-populate
+1. We need an input form for the flight definition data.
+1. Generation if the Flight KG class instances and wiring them up should be configured via SHACL/Shapes.
 
 #### Approach
  * We will start with a configured ```landrs:UAV``` with a ```landrs:flightControlSystem``` and ```landrs:flightControllerBoard``` connected to a number of ```landrs:sensor``` instances. 
