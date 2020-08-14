@@ -81,7 +81,7 @@ sh:property [
     sh:order 2 ;
 ] ;
 ```
-In this case when we see a reserved keyword we look for its MODE and then change the form accordingly. We notice that we used ```sh:defaultValue``` to define our preferred file and the ini entry gives the file location to search for files.
+In this case when we see a ```sh:name``` is a reserved keyword we look for its MODE and then change the form accordingly. We notice that we used ```sh:defaultValue``` to define our preferred file and the ini entry gives the file location to search for files.
 
 A simpler case is just substitution, where we have ```sh:defaultValue  '$flight_name,flight_collection'``` that matches ```flight_name_substutute = flight_name``` in the ini file we substitute the user selected flight name for ```$flight_name```.
 
