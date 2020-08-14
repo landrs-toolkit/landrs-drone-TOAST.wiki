@@ -11,7 +11,7 @@ The LANDRS DroneDataBuddy software will be implemented as a thin layer between t
 * auto-generate input forms for the user to configure the drone data acquisition process (i.e. set up missions)
 * collect drone generated data and push to a compliant storage graph, or other "semantically" defined storage method.
 
-We will use SHACL shape files to provide the graph agnostic functionality, it should be possible to change the knowledge graph without updating the software.
+We will use SHACL shape files to provide the graph agnostic functionality, it should be possible to change the knowledge graph/SHACL without updating the software.
 
 ### Implementation
 We will provide the example of implementing the KG for a flight/mission. This will have the following stages,
