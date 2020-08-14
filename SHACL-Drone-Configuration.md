@@ -87,9 +87,10 @@ A simpler case is just substitution, where we have ```sh:defaultValue  '$flight_
 
 ##### Form data validation
 The input form data has constraints, e.g.
-* the ObservableProperty must be property of the selected FeatureOfInterest
+* the Observable Property must be property of the selected FeatureOfInterest
 * the Sensor must have ```observes``` for the selected ObservableProperty
-We have a separate SHACL graph to perform this and inform the user of any errors,
+We have a separate SHACL graph to perform this and inform the user of any errors
+E.g. for Observable Property,
 ```
 landrs:Flight_ObservablePropertyShape
     a sh:NodeShape ;
