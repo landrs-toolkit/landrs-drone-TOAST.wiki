@@ -27,6 +27,7 @@ There are a number of problems to consider
 1. We need to generate the relevant graph node instances for the flight. however these nodes need to connect to existing node instances of the KG, I have termed this the "boundary graph"
 
 #### Approach
+##### Form
 I have created a separate Shape graph to define the required nodes and the mandatory edges, and labeled the SHACL nodes as ```Flight_shape```. e.g.
 ```
 landrs:Flight_ObservationCollectionShape
@@ -80,7 +81,39 @@ sh:property [
     sh:order 2 ;
 ] ;
 ```
-In this case when we see a reserved keyword we loom for its MODE and then change the form accordingly. We notice that we used ```sh:defaultValue``` to define our preferred file and the ini entry gives the file location to search for files.
+In this case when we see a reserved keyword we look for its MODE and then change the form accordingly. We notice that we used ```sh:defaultValue``` to define our preferred file and the ini entry gives the file location to search for files.
+
+A simpler case is just substitution, where we have ```sh:defaultValue  '$flight_name,flight_collection'``` that matches ```flight_name_substutute = flight_name``` in the ini file we substitute the user selected flight name for ```$flight_name```.
+
+##### Form data validation
+The input form data has constraints, e.g.
+* the ObservableProperty must be property of the selected FeatureOfInterest
+* the Sensor must have ```observes``` for the selected ObservableProperty
+We have a separate SHACL graph to perform this and inform the user of any errors,
+```
+landrs:Flight_ObservablePropertyShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:ObservableProperty ;
+    rdfs:label 'Flight_constraint' ;
+sh:property [
+    sh:path ssn:isPropertyOf ;
+    sh:nodeKind sh:IRI ;
+    sh:class sosa:FeatureOfInterest ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+] .
+```
+
+##### Node creation
+Once the form has been returned with the boundary data, and validated, we can generate the KG instances. The process is,
+1. Create a Python list of the boundary class instances from the form
+1. From the SHACL graph add the required class instances to this list
+1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
+
+By following this process the software only needs to know the following,
+1. the label for the Observation Collection, but not its type
+1. the selected sensor id, again its type and other information is not required. At some point it would be noice to include data like its interface (```i2c```?) etc.
 
 #### Storage of data during flight
 
