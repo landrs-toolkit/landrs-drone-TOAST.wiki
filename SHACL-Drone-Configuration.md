@@ -186,7 +186,12 @@ Actual example,
             xsd:dateTimeStamp "2020-08-13T15:22:36.925123"^^xsd:dateTime ] .
 ```
 #### Post flight operations
-
-
+Once the flight is complete we need to do the following,
+1. Update various instances with the end time/date
+1. Add the dataset to the data service (work in progress)
+Again we follow exactly the same procedure as in the previous sections
+1. generate a Python list of boundary graph types such as end time
+1. From a new "end of storage" SHACL graph add the required class instances to this list (including those to be updated like the collection)
+1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
  
 
