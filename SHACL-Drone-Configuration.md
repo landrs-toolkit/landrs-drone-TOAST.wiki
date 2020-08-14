@@ -22,6 +22,65 @@ We will provide the example of implementing the KG for a flight/mission. This wi
 Each of these stages are documented below.
 
 #### Form input for flight/mission generation
+There are a number of problems to consider
+1. Graph nodes will be partially configured, for example start and end times will not be known
+1. We need to generate the relevant graph node instances for the flight. however these nodes need to connect to existing node instances of the KG, I have termed this the "boundary graph"
+
+#### Approach
+I have created a separate Shape graph to define the required nodes and the mandatory edges, and labeled the SHACL nodes as ```Flight_shape```. e.g.
+```
+landrs:Flight_ObservationCollectionShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:ObservationCollection ;
+    rdfs:label 'Flight_shape' ;
+sh:property [
+    sh:path prov:wasInformedBy ;
+    sh:nodeKind sh:IRI ;
+    sh:class landrs:Flight ;
+    sh:severity sh:Violation ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+] ...
+```
+
+I have labeled edges (defined by a ```sh:property```) that connect to "boundary nodes" with ```rdfs:label 'graph_boundary'```, e.g.
+```
+sh:property [
+    sh:path rdfs:label ;
+    sh:name 'flight_collection' ;
+    sh:datatype xsd:string ;
+    rdfs:label 'graph_boundary' ;
+    sh:description 'Flight collection name' ;
+    sh:defaultValue  '$flight_name,flight_collection' ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+] ;
+```
+To determine the form inputs we just parse the graph for ```graph_boundary``` properties. The form can then be generated according to the type. e.g. ```sh:datatype xsd:string``` will generate a text box for input, ```sh:class sosa:ObservableProperty``` will generate an option list of available Observable Properties etc. We use ```sh:order``` to order the form elements and can have defaults using ```sh:defaultValue```.
+
+There are a couple of enhancements, for example we need a mission file that we use to extract a geometry for the flight. This would work with a text input but is a poor user experience as you need to know the file location, we need an option box. I introduced a set of reserved keywords. In the software config. (ini) file,
+```
+mission_file = ../ardupilot/Tools/autotest/ArduPlane_Tests/Mission/
+mission_file_mode = FILES
+```
+which matches SHACL,
+```
+sh:property [
+    sh:path ssn:hasInput ;
+    sh:name "mission_file" ;   
+    sh:datatype xsd:string ;
+    rdfs:label 'graph_boundary' ;
+    sh:description 'Select mission file' ;
+    sh:defaultValue '../ardupilot/Tools/autotest/ArduPlane_Tests/Mission/CMAC-soar.txt' ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:severity sh:Violation ;
+    sh:order 2 ;
+] ;
+```
+In this case when we see a reserved keyword we loom for its MODE and then change the form accordingly. We notice that we used ```sh:defaultValue``` to define our preferred file and the ini entry gives the file location to search for files.
 
 #### Storage of data during flight
 
