@@ -118,7 +118,73 @@ By following this process the software only needs to assume that there is a sens
 This gets passed on to the storage function, described below.
 
 #### Storage of data during flight
+We follow a similar process for data storage, for each sensor we need (our boundary graph)
+* a quantity, e.g. CO2 PPM (random data but should read the sensor)
+* a GPS fix for the quantity (from MavLink)
+* the quantity units (from the ini file, see below)
+* a timestamp (from the Raspberry Pi)
+During the configuration above in Section ```Node creation```, we automatically append information on each of these to the ini file,
+```
+[STORE]
+collection_type = http://www.w3.org/ns/sosa/ObservationCollection
+starttime = http://www.w3.org/2001/XMLSchema#dateTime
+sensor_type = http://schema.landrs.org/schema/Sensor
+observation_result_quantity = http://www.w3.org/2001/XMLSchema#double
+observation_result_quantity_unit = http://qudt.org/2.1/vocab/unit#PPM
+observation_result_quantity_geo_fix = http://www.opengis.net/ont/geosparql#wktLiteral
+```
+Given the collection and sensor instance ids we can,
+1. generate a Python list of boundary graph types using GPS, sensor reading and the ```[STORE]``` data entries above
+1. From a new "storage" SHACL graph add the required class instances to this list
+1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
+Actual example,
+```
+@base <http://127.0.0.1:5000/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt-1-1: <http://qudt.org/2.1/schema/qudt#> .
+@prefix qudt-unit-2-1: <http://qudt.org/2.1/vocab/unit#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+<id/tKHkaM_TR-KrrSWBfNbLSw> a sosa:ObservationCollection ;
+    prov:endedAtTime "2020-08-13T15:22:59.291394"^^xsd:dateTime ;
+    prov:startedAtTime "2020-08-13T15:22:36.925123"^^xsd:dateTime ;
+    sosa:hasMember <id/F1h_LAszQJOnl8TB6WIXew>,
+        <id/g0jkmW1dSFWspuG5c89bXA>,
+        <id/hbubL-TXRXqRhkn89P86Pw> ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> .
+
+<id/F1h_LAszQJOnl8TB6WIXew> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-1:QuantityValue ;
+            qudt-1-1:numericValue 4.331e+02 ;
+            qudt-1-1:unit qudt-unit-2-1:PPM ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(-35.363262299999995 149.1652378 584.1)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2020-08-13T15:22:46.942278"^^xsd:dateTime ] .
+
+<id/g0jkmW1dSFWspuG5c89bXA> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-1:QuantityValue ;
+            qudt-1-1:numericValue 4.417e+02 ;
+            qudt-1-1:unit qudt-unit-2-1:PPM ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(-35.363262399999996 149.1652378 584.0500000000001)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2020-08-13T15:22:56.851911"^^xsd:dateTime ] .
+
+<id/hbubL-TXRXqRhkn89P86Pw> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-1:QuantityValue ;
+            qudt-1-1:numericValue 3.722e+02 ;
+            qudt-1-1:unit qudt-unit-2-1:PPM ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(-35.363262299999995 149.1652377 584.0)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2020-08-13T15:22:36.925123"^^xsd:dateTime ] .
+```
 #### Post flight operations
 
 
