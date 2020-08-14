@@ -28,7 +28,7 @@ There are a number of problems to consider
 
 #### Approach
 ##### Form
-I have created a separate Shape graph to define the required nodes and the mandatory edges, and labeled the SHACL nodes as ```Flight_shape```. e.g.
+I have created a separate Shape graph (you can find it here https://github.com/landrs-toolkit/landrs-drone-TOAST/blob/master/ttl/flight_shapes.ttl) to define the required nodes and the mandatory edges, and labeled the SHACL nodes as ```Flight_shape```. e.g.
 ```
 landrs:Flight_ObservationCollectionShape
     a sh:NodeShape ;
