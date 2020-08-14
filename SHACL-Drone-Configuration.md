@@ -111,9 +111,11 @@ Once the form has been returned with the boundary data, and validated, we can ge
 1. From the SHACL graph add the required class instances to this list
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
 
-By following this process the software only needs to know the following,
-1. the label for the Observation Collection, but not its type
+By following this process the software only needs to assume that there is a sensor and some sort of collection object as follows,
+1. the label for the Observation Collection, but not its type 
 1. the selected sensor id, again its type and other information is not required. At some point it would be noice to include data like its interface (```i2c```?) etc.
+
+This gets passed on to the storage function, described below.
 
 #### Storage of data during flight
 
