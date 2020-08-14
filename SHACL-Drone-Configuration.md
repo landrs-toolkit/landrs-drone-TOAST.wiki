@@ -139,6 +139,7 @@ Given the collection and sensor instance ids we can,
 1. generate a Python list of boundary graph types using GPS, sensor reading and the ```[STORE]``` data entries above
 1. From a new "storage" SHACL graph add the required class instances to this list
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
+
 Actual example,
 ```
 @base <http://127.0.0.1:5000/> .
