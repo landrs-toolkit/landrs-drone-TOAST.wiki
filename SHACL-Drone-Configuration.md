@@ -198,4 +198,95 @@ Again we follow exactly the same procedure as in the previous sections
 1. From a new "end of storage" SHACL graph add the required class instances to this list (including those to be updated like the collection)
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
  
+### Appendix
+The recursion,
+```
+    #################################################
+    # Populate an instance of a graph
+    #################################################
+    def populate_instance(self, shape_target, blankNode, flight_shape, dict_of_nodes, graph, populate_all):
+        '''
+        Args:
+            shape_target (URIRef):  target class to create
+            flight_shape (dict.):   dictionary of shape dictionaries
+            dict_of_nodes (dict.):  dictionary of nodes related to/part of flight
+
+        Returns:
+           URIRef: the created node URIRef
+        '''
+        # get shape for shape_target class
+        shape = flight_shape[shape_target]
+
+        # find target class
+        target_class = shape['target_class']
+        # print(shape['target_class'])
+
+        # does it exist? then return uri
+        if URIRef(target_class) in dict_of_nodes.keys():
+            if not populate_all:
+                return dict_of_nodes[URIRef(target_class)]
+            else:
+                oc_node = dict_of_nodes[URIRef(target_class)]
+        else:
+            if blankNode:
+                oc_node = BNode()
+            else:
+                # new uuid
+                oc_id = self.generate_uuid()
+
+                # create new node in graph
+                oc_node = self.BASE.term(oc_id)
+
+            graph.add((oc_node, RDF.type, target_class))
+
+            # add to dictionary of created nodes
+            dict_of_nodes.update({target_class: oc_node})
+
+        # loop over proberties defined in shape
+        for property in shape['properties']:
+            # deal with strings?
+            if 'datatype' in property.keys():
+                ##print(property['datatype'], property['path'], property['name'])
+
+                # check if maxcount or if under maxcount
+                if 'maxCount' not in property.keys() or len(list(graph.objects(oc_node, URIRef(property['path'])))) < int(property['maxCount']):
+                    # if OK update
+                    if property['datatype'] == str(XSD.string):
+                        graph.add((oc_node, URIRef(property['path']), Literal(
+                            dict_of_nodes[property['name']])))
+                    else:
+                        graph.add(
+                            (oc_node, URIRef(property['path']), dict_of_nodes[property['name']]))
+
+            # deal with sh:nodeKind sh:IRI
+            if 'nodeKind' in property.keys():
+                if property['nodeKind'] == str(SH.IRI) or property['nodeKind'] == str(SH.BlankNode):
+                    # print(property['nodeKind'])
+                    # Example, 'path': 'http://www.w3.org/ns/sosa/madeBySensor', 'class': 'http://www.w3.org/ns/sosa/Sensor',
+                    if URIRef(property['class']) in dict_of_nodes.keys():
+                        #print("Class", property['class'])
+                        graph.add(
+                            (oc_node, URIRef(property['path']), dict_of_nodes[URIRef(property['class'])]))
+                    else:
+                        #print("Not found", property['class'], property['path'])
+
+                        if property['nodeKind'] == str(SH.BlankNode):
+                            blanknode = True
+                        else:
+                            blanknode = False
+                        # create missing class instance recursively
+                        new_node = self.populate_instance(URIRef(
+                            property['class']), blanknode, flight_shape, dict_of_nodes, graph, populate_all)
+                        if new_node:
+                            # add to dictionary of created nodes
+                            dict_of_nodes.update(
+                                {URIRef(property['class']): new_node})
+
+                            # add to graph
+                            graph.add(
+                                (oc_node, URIRef(property['path']), new_node))
+
+        # return node
+        return oc_node
+```
 
