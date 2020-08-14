@@ -90,7 +90,7 @@ The input form data has constraints, e.g.
 * the Observable Property must be property of the selected FeatureOfInterest
 * the Sensor must have ```observes``` for the selected ObservableProperty
 
-We have a separate SHACL graph to perform this and inform the user of any errors. e.g. for Observable Property,
+We have a separate SHACL graph (SHACL nodes labeled ```Flight_constraint```) to perform this and inform the user of any errors. e.g. for Observable Property,
 ```
 landrs:Flight_ObservablePropertyShape
     a sh:NodeShape ;
@@ -137,7 +137,7 @@ observation_result_quantity_geo_fix = http://www.opengis.net/ont/geosparql#wktLi
 ```
 Given the collection and sensor instance ids we can,
 1. generate a Python list of boundary graph types using GPS, sensor reading and the ```[STORE]``` data entries above
-1. From a new "storage" SHACL graph add the required class instances to this list
+1. From a new "storage" SHACL graph (SHACL nodes labeled ```Store_shape ```) add the required class instances to this list
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
 
 Actual example,
@@ -195,7 +195,7 @@ Once the flight is complete we need to do the following,
 
 Again we follow exactly the same procedure as in the previous sections
 1. generate a Python list of boundary graph types such as end time
-1. From a new "end of storage" SHACL graph add the required class instances to this list (including those to be updated like the collection)
+1. From a new "end of storage" SHACL graph (SHACL nodes labeled ```Store_shape_end ```) add the required class instances to this list (including those to be updated like the collection)
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
  
 ### Appendix
