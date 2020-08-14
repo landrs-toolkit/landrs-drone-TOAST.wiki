@@ -85,6 +85,8 @@ In this case when we see a ```sh:name``` is a reserved keyword we look for its M
 
 A simpler case is just substitution, where we have ```sh:defaultValue  '$flight_name,flight_collection'``` that matches ```flight_name_substutute = flight_name``` in the ini file we substitute the user selected flight name for ```$flight_name```.
 
+[[images/Form_screen.png]]
+
 ##### Form data validation
 The input form data has constraints, e.g.
 * the Observable Property must be property of the selected FeatureOfInterest
