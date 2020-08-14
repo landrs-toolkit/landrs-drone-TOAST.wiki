@@ -124,6 +124,7 @@ We follow a similar process for data storage, for each sensor we need (our bound
 * a GPS fix for the quantity (from MavLink)
 * the quantity units (from the ini file, see below)
 * a timestamp (from the Raspberry Pi)
+
 During the configuration above in Section ```Node creation```, we automatically append information on each of these to the ini file,
 ```
 [STORE]
