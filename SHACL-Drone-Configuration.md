@@ -113,6 +113,7 @@ Once the form has been returned with the boundary data, and validated, we can ge
 1. Create a Python list of the boundary class instances from the form
 1. From the SHACL graph add the required class instances to this list
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
+1. Collect graph metadata on edges related to storing sensor values and append to the ```ini``` file
 
 By following this process the software only needs to assume that there is a sensor and some sort of collection object as follows,
 1. the label for the Observation Collection, but not its type 
@@ -127,7 +128,7 @@ We follow a similar process for data storage, for each sensor we need (our bound
 * the quantity units (from the ini file, see below)
 * a timestamp (from the Raspberry Pi)
 
-During the configuration above in Section ```Node creation```, we automatically append information on each of these to the ini file,
+During the configuration above in Section ```Node creation```, we automatically append graph metadata information on each of these to the ini file,
 ```
 [STORE]
 collection_type = http://www.w3.org/ns/sosa/ObservationCollection
@@ -197,7 +198,7 @@ Once the flight is complete we need to do the following,
 
 Again we follow exactly the same procedure as in the previous sections
 1. generate a Python list of boundary graph types such as end time
-1. From a new "end of storage" SHACL graph (SHACL nodes labeled ```Store_shape_end ```) add the required class instances to this list (including those to be updated like the collection)
+1. From a new "end of storage" SHACL graph (SHACL nodes labeled ```Store_shape_end```) add the required class instances to this list (including those to be updated like the collection)
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
  
 ### Appendix
