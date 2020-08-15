@@ -1,4 +1,4 @@
-### Develop methods for flying a drone mission and acquiring data using the LANDS Ontology.
+### Develop methods for flying a drone mission and acquiring data using the LANDRS Ontology.
 #### Challenges
 1. We need to create Class Instances but they need to be partially defined before the flight, data being added during and at the end of the flight. SHACL validation will be problematic here.
 1. We need an input form for the flight definition data.
