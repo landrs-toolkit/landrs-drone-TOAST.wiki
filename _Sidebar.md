@@ -1,6 +1,6 @@
 # SHACL menu
 * [SHACL Configuration][sconfig]
-* [Initial attempt, hard coded][initial]
+* [Initial attempt, partially hard coded][initial]
 * [Form generation, basic info.][form]
 * [GCS Mission file format][mission]
 
