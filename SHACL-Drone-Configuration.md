@@ -202,7 +202,7 @@ Again we follow exactly the same procedure as in the previous sections
 1. Call a recursive function that runs through the list, creates instances where required and then adds the edges to this instances (creating the target class instance where required, hence the recursion)
  
 ### Appendix
-The recursion (https://github.com/landrs-toolkit/landrs-drone-TOAST/blob/master/graph/py_drone_graph_store.py), note this is at an early stage. Will add functionality as required.
+The recursion (https://github.com/landrs-toolkit/landrs-drone-TOAST/blob/master/graph/py_drone_graph_store.py#L215), note this is at an early stage. Will add functionality as required.
 ```
     #################################################
     # Populate an instance of a graph
