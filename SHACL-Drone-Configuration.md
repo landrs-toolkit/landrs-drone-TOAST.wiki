@@ -13,6 +13,8 @@ The LANDRS DroneDataBuddy software will be implemented as a thin layer between t
 
 We will use SHACL shape files to provide the graph agnostic functionality, it should be possible to change the knowledge graph/SHACL without updating the software.
 
+[[images/SHACL-TOAST.png]]
+
 ### Implementation
 We will provide the example of implementing the KG for a flight/mission. This will have the following stages,
 1. Form input for flight/mission generation, the user will be presented with a auto-generated form to populate with the required flight information
