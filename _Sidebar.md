@@ -1,5 +1,5 @@
 # Deploy
-* [Setup TOAST][deploy]
+* [Setup TOAST (Docker version)][deploy]
 
 # SHACL menu
 * [SHACL Configuration][sconfig]
