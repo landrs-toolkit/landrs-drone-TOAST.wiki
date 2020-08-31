@@ -44,22 +44,5 @@
     sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
     sosa:resultTime [ a xsd:dateTime ;
             xsd:dateTimeStamp "2020-08-28T18:52:03.377549"^^xsd:dateTime ] .
-
-<id/NQYfrH7iR4C2bEdgK0WIQw> a sosa:Observation ;
-    sosa:hasResult [ a qudt-1-1:QuantityValue ;
-            qudt-1-1:numericValue 4.065e+02 ;
-            geosparql:hasGeometry [ a geosparql:Geometry ;
-                    geosparql:asWKT "POINT(-35.3632621 149.1652373 583.95)"^^geosparql:wktLiteral ] ] ;
-    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
-    sosa:resultTime [ a xsd:dateTime ;
-            xsd:dateTimeStamp "2020-08-28T18:52:13.373302"^^xsd:dateTime ] .
-
-<id/ytC74Fr-SXSdTuwOX5MpDg> a sosa:Observation ;
-    sosa:hasResult [ a qudt-1-1:QuantityValue ;
-            qudt-1-1:numericValue 3.119e+02 ;
-            geosparql:hasGeometry [ a geosparql:Geometry ;
-                    geosparql:asWKT "POINT(-35.363262 149.16523709999998 584.14)"^^geosparql:wktLiteral ] ] ;
-    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
-    sosa:resultTime [ a xsd:dateTime ;
-            xsd:dateTimeStamp "2020-08-28T18:51:53.460498"^^xsd:dateTime ] .
+...
 ```
