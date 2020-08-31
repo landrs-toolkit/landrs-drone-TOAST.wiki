@@ -3,7 +3,7 @@
 1. Change directory, ```cd docker4sitl```
 1. Build container, ```docker build -t docker4sitl src/.```
 1. Run container, ```./startSITLSimulator_MACOSX.sh plane --console --map```
-1. Add port for TOAST to connect to, ```output add tcpin:0.0.0.0:5761```
+1. Add port for TOAST to connect to, type or paste ```output add tcpin:0.0.0.0:5761``` in the console window.
 1. You need X-windows for this to work, such as XQuartz
 
 ### TOAST
