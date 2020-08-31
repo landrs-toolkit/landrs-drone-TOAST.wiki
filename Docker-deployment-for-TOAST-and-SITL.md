@@ -65,3 +65,4 @@
             qudt-2-1:unit qudt-unit-2-1:PPM ] ;
     sosa:resultTime "2020-07-12T18:08:30.498986"^^xsd:dateTimeStamp .
 ```
+Note that data is linked, i.e. if you click on ```http://127.0.0.1/id/LX-rx1vFRpex0U10fgkDMA``` it will present a turtle file.
