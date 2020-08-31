@@ -14,10 +14,11 @@
 1. Point browser at TOAST, ```http://127.0.0.1:8000```
 
 ### Run TOAST
+1. Run TOAST by opening a terminal at the repo. location and running ```python3 py_drone_toast.py```
 1. From main page at ```http://127.0.0.1:8000```, select ```Flights:	Create Flight from SHACL file```
 1. Fill out form, then select ```create flight```, should look like, [[images/Form_screen.png]]
 1. Click LANDRS logo to return to main page
-1. Click ```Start```, should log data from SITL
+1. Click ```Start```, should log data from SITL. You can see this activity in the TOAST terminal window.
 1. To view data click link below ```Select Flight Dataset```. Should resemble,
 ```
 @base <http://127.0.0.1:8000/> .
