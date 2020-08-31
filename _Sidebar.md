@@ -1,5 +1,6 @@
 # Deploy
 * [Setup TOAST with SITL(Docker version)][deploy]
+* [Setup Raspberry Pi][pi]
 
 # SHACL menu
 * [SHACL Configuration][sconfig]
@@ -13,3 +14,4 @@
 [form]: https://github.com/landrs-toolkit/landrs-drone-TOAST/wiki/SHACL-Form-Generation
 [mission]: https://github.com/landrs-toolkit/landrs-drone-TOAST/wiki/Ardupilot,-Mavlink-Mission-Files
 [deploy]: https://github.com/landrs-toolkit/landrs-drone-TOAST/wiki/Docker-deployment-for-TOAST-and-SITL
+[pi]: https://github.com/landrs-toolkit/landrs-drone-TOAST/wiki/Raspberry-Pi
