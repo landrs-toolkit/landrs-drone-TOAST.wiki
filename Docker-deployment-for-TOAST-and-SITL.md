@@ -19,7 +19,6 @@
 1. Click LANDRS logo to return to main page
 1. Click ```Start```, should log data from SITL
 1. To view data click link below ```Select Flight Dataset```. Should resemble,
-
 ```
 @base <http://127.0.0.1:8000/> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
@@ -45,4 +44,24 @@
     sosa:resultTime [ a xsd:dateTime ;
             xsd:dateTimeStamp "2020-08-28T18:52:03.377549"^^xsd:dateTime ] .
 ...
+```
+6. You can look at the generated graph in Postman with ```GET http://127.0.0.1:5000/id/landrs_test```. Sample,
+```
+<id/LX-rx1vFRpex0U10fgkDMA> a sosa:ObservationCollection ;
+    rdfs:label "A,flight_collection" ;
+    dct:description "z" ;
+    prov:wasInformedBy <id/P1Ggn9U5QgS9JN6tYgNVUQ> ;
+    sosa:hasFeatureOfInterest dbr:Atmosphere_of_Earth ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg>,
+        <id/htxS2UJRTaO3yFuAfML3WQ> ;
+    sosa:observedProperty <id/Yepzpx1aSOKxUGZVJQnpew>,
+        <https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:16526> ;
+    sosa:qualifiedAssociation <id/a_OiVurzTd6-x69xnhPP6w> ;
+    sosa:usedProcedure <id/YzecG1soQsWxzaE9HJiPQA> .
+
+<id/M0JCNDZBQkUtNDhBQy00RjlDLUE5NkUtNDM1NUMwNTM1RUJCCg==> a sosa:Observation ;
+    sosa:hasResult [ a qudt-2-1:QuantityValue ;
+            qudt-2-1:numericValue 3.408113e+02 ;
+            qudt-2-1:unit qudt-unit-2-1:PPM ] ;
+    sosa:resultTime "2020-07-12T18:08:30.498986"^^xsd:dateTimeStamp .
 ```
