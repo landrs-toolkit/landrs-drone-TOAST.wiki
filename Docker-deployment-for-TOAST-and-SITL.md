@@ -5,6 +5,11 @@
 1. Run container, ```./startSITLSimulator_MACOSX.sh plane --console --map```
 1. Add port for TOAST to connect to, type or paste ```output add tcpin:0.0.0.0:5761``` in the console window.
 1. You need X-windows for this to work, such as XQuartz
+1. For MAC requires socat, install with ```brew install socat```.
+Run with,
+```
+$ ./startSITLSimulator_MACOSX.sh copter --console --map
+```
 
 ### TOAST
 1. Clone TOAST repo, ```git clone https://github.com/landrs-toolkit/landrs-drone-TOAST.git```
