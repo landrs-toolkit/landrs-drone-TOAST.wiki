@@ -5,3 +5,4 @@
 4. Python code for temperature sensor https://www.waveshare.com/wiki/Raspberry_Pi_Tutorial_Series:_1-Wire_DS18B20_Sensor
 
 
+![pi4](https://raw.githubusercontent.com/wiki/landrs-toolkit/landrs-drone-TOAST/images/pi_setup.jpg)
