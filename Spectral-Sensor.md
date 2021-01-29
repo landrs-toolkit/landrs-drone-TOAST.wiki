@@ -89,3 +89,17 @@ Alternatively we could save the video so only one file and grab the frame by the
     dcat:downloadURL <http://example.org/api/figure-006/dataset-001.png> ;  
     dcat:mediaType <https://www.iana.org/assignments/media-types/image/png> .
 ```
+
+or
+```
+<id/m5AWQmCCSjGhx7ts3UMXtw> a sosa:Observation ;
+    sosa:hasResult [ a dcat:Dataset ;
+            dcat:distribution [ a dcat:Distribution ;  
+                                dcat:downloadURL <http://example.org/api/figure-006/dataset-001.png> ;  
+                                dcat:mediaType <https://www.iana.org/assignments/media-types/image/png> ] ;
+            dct:spatial [ a geosparql:Geometry ;
+                          geosparql:asWKT "POINT(41.689380899999996 -86.1752822 230.65)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2021-01-28T17:24:04.453884"^^xsd:dateTime ] .
+```
