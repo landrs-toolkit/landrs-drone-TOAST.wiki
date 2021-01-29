@@ -46,3 +46,24 @@ From DCAT we can add a URL to the dcat:Distribution,
   dcat:byteSize "5120"^^xsd:decimal ;
   .
 ```
+
+As a representation for dcat:Dataset,
+```
+:dataset-001
+  a dcat:Dataset ;
+  dct:title "Imaginary dataset"@en ;
+  dcat:keyword "accountability"@en, "transparency"@en, "payments"@en ;
+  dct:creator :finance-employee-001 ;
+  dct:issued "2011-12-05"^^xsd:date ;
+  dct:modified "2011-12-15"^^xsd:date ;
+  dcat:contactPoint <http://example.org/transparency-office/contact> ;
+  dct:temporal <http://reference.data.gov.uk/id/quarter/2006-Q1> ;
+  dcat:temporalResolution "P1D"^^xsd:duration ;
+  dct:spatial <http://sws.geonames.org/6695072/> ;
+  dcat:spatialResolutionInMeters "30.0"^^xsd:decimal ;
+  dct:publisher :finance-ministry ;
+  dct:language <http://id.loc.gov/vocabulary/iso639-1/en>  ;
+  dct:accrualPeriodicity <http://purl.org/linked-data/sdmx/2009/code#freq-W>  ;
+  dcat:distribution :dataset-001-csv ;
+  .
+```
