@@ -67,3 +67,5 @@ As a representation for dcat:Dataset,
   dcat:distribution :dataset-001-csv ;
   .
 ```
+
+Alternatively we could save the video so only one file and grab the frame by the time.
