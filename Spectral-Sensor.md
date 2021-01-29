@@ -35,3 +35,14 @@ Typical observation:
   dcat:endpointURL <http://example.org/api/figure-006> ;
   dcat:servesDataset :dataset-001 .
 ```
+
+From DCAT we can add a URL to the dcat:Distribution,
+```
+:dataset-001-csv
+  a dcat:Distribution ;
+  dcat:downloadURL <http://www.example.org/files/001.csv> ;
+  dct:title "CSV distribution of imaginary dataset 001"@en ;
+  dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+  dcat:byteSize "5120"^^xsd:decimal ;
+  .
+```
