@@ -1,5 +1,7 @@
 A Spectral Sensor is a superset which includes devices such as optical cameras.
 
+### Current data
+
 Typical observation:
 ```# ObservationCollection for a SpectralSensor 
 <id/Mzg2ODAzQTctQ0VCNi00MkJGLUFDNjYtRkU4QTVBQThBMzZBCg==> a sosa:ObservationCollection;
@@ -69,3 +71,21 @@ As a representation for dcat:Dataset,
 ```
 
 Alternatively we could save the video so only one file and grab the frame by the time.
+
+### Proposed initial implementation data
+```
+# Observation for a SpectralSensor (GeoObservation)
+<id/4de0a59c-b70e-420f-9d0c-5c66f0a9d06c> a landrs:GeoObservation ;
+    geo:alt 100.0 ;
+    geo:lat 45.75 ;
+    geo:long 4.85 ;
+    sosa:hasResult :dataset-001 ;
+    sosa:resultTime "2020-07-12T18:08:30.498986"^^xsd:dateTimeStamp .
+
+:dataset-001 a dcat:Dataset, sosa:Result ;
+    dcat:distribution :dataset-001-png .
+
+:dataset-001-png  rdf:type dcat:Distribution ;  
+    dcat:downloadURL <http://example.org/api/figure-006/dataset-001.png> ;  
+    dcat:mediaType <https://www.iana.org/assignments/media-types/image/png> .
+```
