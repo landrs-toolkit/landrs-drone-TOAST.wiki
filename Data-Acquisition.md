@@ -73,6 +73,7 @@ Calling ```update``` calls an instance of ```DS18B20_driver``` in ```drivers/PI_
 
 ### Notes on updating to separate data acquisition backend
 #### Config
+##### Problem
 Observation collection, dataset and sensor data needs to bee moved to a local ini file. Propose to move entire ```[DATAACQUISITION]``` section . Important data that needs to be written via data acquisition backend rather than TOAST,
 ```
 # current selections, overwritten by contents of py_drone_dynamic.ini
@@ -90,5 +91,5 @@ sensor = http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg
 flight = Jane5
 ```
 
-#### Proposed solution
+##### Proposed solution
 On call to ```/api/v1/data_acquisition``` write data to ini/dynamic ini if _set_oc_sensor_?
