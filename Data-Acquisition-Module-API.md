@@ -45,4 +45,71 @@ Use the _set_oc_sensor_ action to initialize the system. This should include the
 {'action': 'stop'}
 ```
 
+#### Accessing Data
+##### URIs
+The data can be accessed via its URI, for toast the API endpoint is
+```
+/id
+```
+So, for example, accessing the _dataset_ as turtle,
+```
+http://192.168.0.120:5000/id/Fa1lQbpvTPmou1p6BTQjzw
+```
+yields,
+```
+@base <http://127.0.0.1:5000/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt-1-11: <http://qudt.org/1.1/schema/qudt#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<id/g_60ru4NTa2FjftCq9SgCQ> a sosa:ObservationCollection ;
+    prov:endedAtTime "2021-02-24T15:31:20.783815"^^xsd:dateTime ;
+    prov:startedAtTime "2021-02-24T15:31:00.746486"^^xsd:dateTime ;
+    sosa:hasMember <id/AW2fm7W9SaehP3stSOCdTg>,
+        <id/eOFRZhxLQnCc5FWabwvEmQ>,
+        <id/uxqTFxk-SdSPaOmYI67hag> ;
+    sosa:madeBySensor <http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg> .
+
+<id/AW2fm7W9SaehP3stSOCdTg> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-11:QuantityValue ;
+            qudt-1-11:numericValue 3.717e+02 ;
+            qudt-1-11:unit "http://qudt.org/1.1/vocab/unit#PPM"^^qudt-1-11:unit ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(41.689377 -86.175294 407.85)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2021-02-24T15:31:10.749641"^^xsd:dateTime ] .
+
+<id/eOFRZhxLQnCc5FWabwvEmQ> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-11:QuantityValue ;
+            qudt-1-11:numericValue 4.173e+02 ;
+            qudt-1-11:unit "http://qudt.org/1.1/vocab/unit#PPM"^^qudt-1-11:unit ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(41.6893779 -86.1753054 407.6)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2021-02-24T15:31:00.746486"^^xsd:dateTime ] .
+
+<id/uxqTFxk-SdSPaOmYI67hag> a sosa:Observation ;
+    sosa:hasResult [ a qudt-1-11:QuantityValue ;
+            qudt-1-11:numericValue 4.373e+02 ;
+            qudt-1-11:unit "http://qudt.org/1.1/vocab/unit#PPM"^^qudt-1-11:unit ;
+            geosparql:hasGeometry [ a geosparql:Geometry ;
+                    geosparql:asWKT "POINT(41.6893745 -86.17527899999999 407.94)"^^geosparql:wktLiteral ] ] ;
+    sosa:madeBySensor <http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg> ;
+    sosa:resultTime [ a xsd:dateTime ;
+            xsd:dateTimeStamp "2021-02-24T15:31:20.783815"^^xsd:dateTime ] .
+```
+
+##### SPARQL
+SPARQL queries can also be used via the API endpoint,
+```
+/api/v1/sparql
+```
+Alternatively a Yasgui interface is hosted via TOAST at,
+```
+/sparql
+```
 
