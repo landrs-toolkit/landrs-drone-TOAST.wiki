@@ -47,11 +47,11 @@ Use the _set_oc_sensor_ action to initialize the system. This should include the
 
 #### Accessing Data
 ##### URIs
-The data can be accessed via its URI, for toast the API endpoint is
+The data can be accessed via its URI, for TOAST the API endpoint is
 ```
 /id
 ```
-So, for example, accessing the _dataset_ as turtle,
+So, for example, accessing a _dataset_ with UUID Fa1lQbpvTPmou1p6BTQjzw as turtle,
 ```
 http://192.168.0.120:5000/id/Fa1lQbpvTPmou1p6BTQjzw
 ```
