@@ -12,17 +12,35 @@ The API provides an additional endpoint to access the DAM
 The endpoint consumes JSON packages for multiple functions.
 
 ##### Initialize DAM
+Use the _set_oc_sensor_ action to initialize the system. This should include the Observation Collection URI, the list of sensors to be read and metadata for the sensor. We also include the URI for the dataset or storage graph.
 ```
+{
+	'action': 'set_oc_sensor',
+	'observation_collection': 'http://127.0.0.1:5001/id/EgMMy6zHRUS7kqPk3Y3P6w',
+	'sensors': [{
+		'sensor': 'http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg'
+	}],
+	'dataset': 'http://127.0.0.1:5001/id/XQJKHWwFTcWM76PTCXuKOw',
+	'instance_data': {
+		'sensor': {
+			'units': 'http://qudt.org/1.1/vocab/unit#PPM',
+			'id': 'CO2-1431'
+		}
+	}
+}
 ```
 
+##### Select Mavlink comms port
 ```
 {'action': 'setport', 'comms_ports': '/dev/ttyACM0'}
 ```
 
+##### Start acquiring data
 ```
 {'action': 'start'}
 ```
 
+##### Stop acquiring data
 ```
 {'action': 'stop'}
 ```
