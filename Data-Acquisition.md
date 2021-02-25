@@ -72,7 +72,7 @@ CONFIG = {
 Calling ```update``` calls an instance of ```DS18B20_driver``` in ```drivers/PI_drivers.py``` that returns the temperature.
 
 ### Notes on updating to separate data acquisition backend
-#### Config
+#### 1) Config
 ##### Problem
 Observation collection, dataset and sensor data needs to bee moved to a local ini file. Propose to move entire ```[DATAACQUISITION]``` section . Important data that needs to be written via data acquisition backend rather than TOAST,
 ```
@@ -93,3 +93,11 @@ flight = Jane5
 
 ##### Proposed solution
 On call to ```/api/v1/data_acquisition``` write data to ini/dynamic ini if _set_oc_sensor_?
+
+#### 2) Observation Collection/Dataset
+##### Problem
+Currently the Observation Collection and Dataset is created on the host instance of TOAST, the base URI is stripped and then they are re-created on the Data Acquisition (DA) TOAST.
+
+##### Proposed solution
+1. Don't create Observation Collection/Dataset on host
+2. Point host OC to new DA OC. Also dataset?
