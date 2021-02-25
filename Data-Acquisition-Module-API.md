@@ -12,6 +12,19 @@ The API provides an additional endpoint to access the DAM
 The endpoint consumes JSON packages for multiple functions.
 
 ##### Initialize DAM
+```
+```
 
+```
+{'action': 'setport', 'comms_ports': '/dev/ttyACM0'}
+```
+
+```
+{'action': 'start'}
+```
+
+```
+{'action': 'stop'}
+```
 
 
