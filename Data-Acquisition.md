@@ -100,4 +100,4 @@ Currently the Observation Collection and Dataset is created on the host instance
 
 ##### Proposed solution
 1. Don't create Observation Collection/Dataset on host
-2. Point host OC to new DA OC. Also dataset?
+2. Point host OC to new DA OC. Also dataset? Maybe dont put host OC into dataset
