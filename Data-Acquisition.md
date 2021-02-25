@@ -70,3 +70,21 @@ CONFIG = {
             "fd": "DS18B20_driver" }
 ```
 Calling ```update``` calls an instance of ```DS18B20_driver``` in ```drivers/PI_drivers.py``` that returns the temperature.
+
+### Notes on updating to separate data acquisition backend
+Observation collection, dataset and sensor data needs to bee moved to a local ini file. Propose to move entire ```[DATAACQUISITION]``` section . Important data that needs to be written via data acquisition backend rather than TOAST,
+```
+# current selections, overwritten by contents of py_drone_dynamic.ini
+observation_collection = http://127.0.0.1:5000/id/Mzg2ODAzQTctQ0VCNi00MkJGLUFDNjYtRkU4QTVBQThBMzZBCg==
+dataset = http://127.0.0.1:5000/id/QUjJtYurQx2ZEq0Yfl6OnA
+sensor = http://127.0.0.1:5000/id/Y2U1YThiZTYtZTljMC00ZWY3LTlmMzItZGZhZDk4MTJkNDExCg==
+```
+This is in dynamic ini,
+```
+[DATAACQUISITION]
+observation_collection = http://127.0.0.1:5001/id/DDJPU2TDRVuMAaAIsIygoQ
+dataset = http://127.0.0.1:5001/id/XwwRrTS9ThmwcCt_we7cNQ
+sensor = http://127.0.0.1:5001/id/CfJDfMLMTu2ZcfMcGADlYg
+[FLIGHT]
+flight = Jane5
+```
